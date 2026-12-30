@@ -53,7 +53,7 @@ interface Message {
 
 // Groq models the dropdown offers — must stay in sync with agent.py ALLOWED_MODELS.
 const MODELS = [
-  { value: "llama-3.3-70b-versatile", label: "Llama 3.3 70B (Groq)" },
+  { value: "openai/gpt-oss-120b", label: "GPT-OSS 120B (Groq)" },
   { value: "llama-3.1-8b-instant", label: "Llama 3.1 8B (Groq)" },
 ];
 

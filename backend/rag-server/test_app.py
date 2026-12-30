@@ -117,7 +117,7 @@ def test_respond_returns_answer_sources_and_tokens():
 
 def test_model_allowlist_populated():
     import agent
-    assert "llama-3.3-70b-versatile" in agent.ALLOWED_MODELS
+    assert "openai/gpt-oss-120b" in agent.ALLOWED_MODELS
     assert all(m for m in agent.ALLOWED_MODELS)  # no empty entries
 
 

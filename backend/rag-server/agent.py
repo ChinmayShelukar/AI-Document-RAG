@@ -21,7 +21,7 @@ documents_dir = os.getenv("DOCUMENTS_DIR")
 # Groq LLMs the model dropdown may select. Env GROQ_MODEL is the default.
 # ponytail: hardcoded allowlist — Groq deprecates models over time, so this is
 # the knob to update when a listed model 404s. Add/remove entries here only.
-ALLOWED_MODELS = [groq_model, "llama-3.3-70b-versatile", "llama-3.1-8b-instant"]
+ALLOWED_MODELS = [groq_model, "openai/gpt-oss-120b", "llama-3.1-8b-instant"]
 ALLOWED_MODELS = [m for i, m in enumerate(ALLOWED_MODELS) if m and m not in ALLOWED_MODELS[:i]]
 
 SUPPORTED_EXTS = {".pdf", ".docx", ".txt", ".md", ".csv", ".pptx", ".xlsx"}

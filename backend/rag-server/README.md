@@ -13,7 +13,7 @@ document.
 | Key | Example |
 |-----|---------|
 | `GROQ_API_KEY` | `gsk_...` (console.groq.com) |
-| `GROQ_MODEL` | `llama-3.3-70b-versatile` |
+| `GROQ_MODEL` | `openai/gpt-oss-120b` |
 | `GOOGLE_API_KEY` | `AIza...` (aistudio.google.com/apikey) |
 | `EMBEDDING_MODEL` | `models/gemini-embedding-001` |
 | `DOCUMENTS_DIR` | `data` |

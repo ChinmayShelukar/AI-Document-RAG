@@ -38,10 +38,12 @@ Spring never talks to Groq/Gemini directly — it proxies to the RAG server via
   rebuilds a fresh in-memory `VectorStoreIndex` (`agent.py: ingest_file`), so
   answers never bleed across docs. No persistence — resets on restart. Single
   global `index`, not per-user (see the `ponytail:` note in `agent.py`).
-- **Auth is JWT in an HttpOnly `token` cookie**, not a Bearer header.
-  `SecurityFilter` reads the cookie; frontend axios uses `withCredentials: true`.
-  Cookie `Secure`/`SameSite` are env-driven (`COOKIE_SECURE`, `COOKIE_SAME_SITE`)
-  for cross-origin HTTPS (Vercel + Render).
+- **Auth is JWT in an `Authorization: Bearer` header** (not a cookie — browsers
+  block third-party cookies across the Vercel/Render split). `SecurityFilter`
+  reads the header; frontend stores the token in `localStorage` (`authToken`).
+- **Groq model names die.** `llama-3.3-70b-versatile` was shut down 2026-08-16
+  (returns 404 `model_not_found`). Model list lives in 3 places that must match:
+  `agent.py ALLOWED_MODELS`, `ChatBot.tsx MODELS`, `GROQ_MODEL` env (render.yaml).
 - **Upload Content-Type trap**: axios forces `application/json` globally, so
   upload calls must override with `Content-Type: undefined`
   (`ChatBot.tsx`) to let the browser set the multipart boundary.
@@ -79,5 +81,7 @@ first) · `npm run lint` (eslint). Needs `frontend/.env` →
   `models/embedding-001` 404s on v1beta).
 - Free tiers (Neon/Render/Vercel) sleep when idle → ~30-50s cold start. Warm up
   before a demo.
-- No test suite exists in any of the three services. Spring builds with
-  `-DskipTests` because there are none.
+- Tests: `mvn clean package` (Spring), `./venv/bin/python -m pytest` (RAG),
+  `npm test` (frontend, vitest). RAG venv needs Python 3.11 (`uv venv -p 3.11 venv`)
+  — pandas 2.2.3 pin has no wheel for 3.13+.
+- Live check: `cd backend/rag-server && bash smoke_prod.sh` (no secrets needed).

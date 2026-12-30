@@ -6,6 +6,6 @@ import os
 
 os.environ.setdefault("GROQ_API_KEY", "test-groq-key")
 os.environ.setdefault("GOOGLE_API_KEY", "test-google-key")
-os.environ.setdefault("GROQ_MODEL", "llama-3.3-70b-versatile")
+os.environ.setdefault("GROQ_MODEL", "openai/gpt-oss-120b")
 os.environ.setdefault("EMBEDDING_MODEL", "models/gemini-embedding-001")
 os.environ.setdefault("DOCUMENTS_DIR", "data")
